@@ -1,7 +1,6 @@
 # IBC Server Side Wiki
 
 * [Technologies](technologies)
-* [Database](database)
 * [Project Structure](project-structure)
 * [Configurations](configurations)
 * [Models](models)
