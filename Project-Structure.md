@@ -12,7 +12,7 @@
   * [hooks](#hooks)
   * [middleware](#middleware)
   * [services](#services)
-  * [app.ts](#app.ts)
+  * [app.ts](#app-ts)
 * [tasks](#tasks)
 * [test](#test)
 
@@ -123,5 +123,5 @@ Global middlewares called after each request.
 Contains all the API services divided by component (for further information check [Services](services))
 
 
-### apt.ts
+### apt.ts<a name="app-ts"></a>
 Main file containing all the feathers settings (configurations, services, hooks, feathers plugins, etc.).
