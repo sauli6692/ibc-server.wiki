@@ -122,6 +122,20 @@ Global middlewares called after each request.
 ### services
 Contains all the API services divided by component (for further information check [Services](services))
 
-
 ### apt.ts<a name="app-ts"></a>
 Main file containing all the feathers settings (configurations, services, hooks, feathers plugins, etc.).
+
+## tasks
+Gulp tasks for building separate by file.
+  * index - Add each task that needs to be run by gulp.
+   ``` javascript
+   {
+     compile: require('./compile'),
+     tslint: require('./tslint')
+   }
+   ```
+  * compile - Typescript compilation.
+  * tslint - Typescript linter.
+
+## test
+Application tests folder (for further information check [Tests](tests))
