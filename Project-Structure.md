@@ -96,3 +96,32 @@ Folder for needed scripts to run. Actual Scripts:
 Main source folder
 
 ### core
+Core functionalities.
+
+#### configuration
+Feathers configurations (see [Configurations](configurations)).
+
+#### domain
+Classes used in all the application.
+  * http - Contains classes and interfaces related to http.
+  * models - Contains classes and interfaces for models definition and manipulation (see [Models](models))
+  * services - Contains classes and interfaces for services definitions (see [Services](services))
+
+#### utils
+Contains utilities services.
+  * globals - Contains services that can be use from feathers app (see [App Decorations](configurations#app-decorations))
+  * logger - Wiston configuration for logging.
+
+### hooks
+Global hooks definitions (see https://docs.feathersjs.com/api/hooks.html)
+ * logger - Hook for logging after a service is call.
+
+### middleware
+Global middlewares called after each request.
+
+### services
+Contains all the API services divided by component (for further information check [Services](services))
+
+
+### apt.ts
+Main file containing all the feathers settings (configurations, services, hooks, feathers plugins, etc.).
