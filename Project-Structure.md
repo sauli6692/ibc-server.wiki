@@ -120,7 +120,7 @@ Global hooks definitions (see https://docs.feathersjs.com/api/hooks.html)
 Global middlewares called after each request.
 
 ### services
-Contains all the API services divided by component (for further information check [Services](services))
+Contains all the API services divided by component (further information at [Services](services))
 
 ### apt.ts<a name="app-ts"></a>
 Main file containing all the feathers settings (configurations, services, hooks, feathers plugins, etc.).
@@ -138,4 +138,4 @@ Gulp tasks for building separate by file.
   * tslint - Typescript linter.
 
 ## test
-Application tests folder (for further information check [Tests](tests))
+Application tests folder (further information at [Tests](tests))
