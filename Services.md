@@ -264,7 +264,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 # App Decorations for Services<a name="app-decorations"></a>
 App decorations for services are defined in the file */src/core/utils/globals/services.ts*. Each function defined in this file is added to the feathers application (app) for global use.
 
-## Current
+## Current Functions
 ### getService
 * params
     * component - Component name to which the service belongs.
