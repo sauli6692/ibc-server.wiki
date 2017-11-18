@@ -55,7 +55,7 @@ src/
     * visit
 
 # BaseService<a name="baseservice"></a>
-Main (abstract) class to define services. It's saved in the directory: src/core/domain/services.
+Main (abstract) class to define services. It's saved in the directory: *src/core/domain/services*.
 
 The Service are defined in 3 layers:
 * First Layer: BaseService, Root Class for Services
@@ -206,3 +206,67 @@ Schemas are used to validate the parameters that the service take, there are two
 Check the [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema) and this [Tutorial](https://code.tutsplus.com/tutorials/validating-data-with-json-schema-part-1--cms-25343) for more information.
 
 # Interfaces
+Service Interfaces are defined in the file */src/core/domain/IService.ts*.
+
+## Current interfaces
+### IService
+``` javascript
+{
+    find?: (param: any) => Promise<any>;
+    get?: (id: any, params: any) => Promise<any>;
+    create?: (data: any, params: any) => Promise<any>;
+    update?: (id: any, data: any, params: any) => Promise<any>;
+    patch?: (id: any, data: any, params: any) => Promise<any>;
+    remove?: (id: any, params: any) => Promise<any>;
+    setup?: (app: any, path: string) => Promise<any>;
+}
+```
+### IServiceHooks
+``` javascript
+{
+	before?: IHook;
+	after?: IHook;
+	error?: IHook;
+}
+```
+
+### IHook
+``` javascript
+{
+    all?: Array<any>;
+    find?: Array<any>;
+    get?: Array<any>;
+    create?: Array<any>;
+    update?: Array<any>;
+    patch?: Array<any>;
+    remove?: Array<any>;
+}
+```
+
+### ISchema
+``` javascript
+{
+    id?: string;
+    title?: string;
+    description?: string;
+    type: string;
+    constant?: string;
+    contains?: any;
+    items?: Array<any>;
+    additionalItems?: any;
+    uniqueItems?: boolean;
+    properties?: any;
+    additionalProperties?: any;
+    required?: Array<string>;
+}
+```
+
+# App Decorations for Services <a name="app-decorations"></a>
+App decorations for services are defined in the file */src/core/utils/globals/services.ts*. Each function defined in this file is added to the feathers application (app) for global use.
+
+## Current
+### getService
+* params
+    * component - Component name to which the service belongs.
+    * service - Service name to retrieve.
+* returns Feathers Service
