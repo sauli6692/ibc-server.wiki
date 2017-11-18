@@ -53,3 +53,110 @@ src/
     * harvest
     * route
     * visit
+
+# BaseService<a name="baseservice"></a>
+Main (abstract) class to define services. It's saved in the directory: src/core/domain/services.
+
+The Service are defined in 3 layers:
+* First Layer: BaseService, Root Class for Services
+* Second Layer: Abstract Classes (inheriting from BaseService) for each kind of Service that can be configured.
+* Third Layer: Service Class Inheriting from the Second Layer Classes.
+
+## Constructor
+* **params**
+    * component: Component to which the service belongs.
+    * app: Feathers Application
+
+Five (including some abstracts) functions are called here to define the  schemas, hooks and filters (check [Functions](#functions))
+
+Example:
+
+``` javascript
+let myService = new MyService('myComponent', app);
+```
+
+## Properties
+* **app (readOnly):** Feathers application
+* **component (readOnly):** Component to which the service belongs.
+* **route:** Route of the service within the component
+* **servicePath (readOnly):** Full service path (i.e. /component/route)
+* **hooks (readOnly):** Feathers Hooks for the service (check #feathers-hooks)
+* **filters (readOnly):** Feathers filters for the service (check #feathers-filters)
+* **schemas (readOnly):** Objects schemas (for create and update) for validation (check #feather-validate).
+
+## Functions<a name="functions"></a>
+### Public
+* **createService**
+
+Main function to configure the feathers service in the application (adding the hooks and filters). This Function is called on the [Application Services Configuration](configurations#services)
+
+* **afterInit**
+
+Abstract function to call after the service class is initialized (after the constructor call but before the createService call). Use this to ensure all the definitions of the service (for example ensure that all the models of all the services are loaded in the application).
+
+### Protected
+* **defineService (Abstract)**
+
+Function to perform the respective configurations for each kind of BaseService classes (Second Layer classes).
+
+Called in the **createService** function.
+
+* **define (Abstract)**
+    * returns: Object with the values of the service.
+    
+Function defined in the Service class (Third Layer classes) to specify the values of the service (check [BaseCustomService](#basesequelizeservice) or [BaseSequelizeService](#basecustomservice) to check the specific values that need to be returned for this function).
+
+* **defineCreateSchema**
+    * returns: [ISchema](#interfaces)
+
+Function to define the schema for validation in a POST request (check #feather-validate).
+
+* **defineUpdateSchema**
+    * returns: [ISchema](#interfaces)
+
+Function to define the schema for validation in a PUT/PATCH request (check #feather-validate).
+
+* **defineHooks**
+    * returns: [IServiceHooks](#interfaces)
+
+Function to define the hooks of the service. If this function is not overridden, empty hooks are configured by default.
+
+* **defineFilters**
+    * returns: Function (check #feathers-filters)
+
+Function to define the filters of the service. If this function is not overridden, the filters are set to null.
+
+### Private
+* **getHooks**
+    * returns: [IServiceHooks](#interfaces)
+
+Internal function to add some predefined hooks (if they are not overridden), and returns the final hooks that are configured in the service.
+
+## Sub Classes
+### BaseSequelizeService<a name="basesequelizeservice"></a>
+
+#### Constructor
+* **params**
+    * component: Component to which the service belongs.
+    * app: Feathers Application
+
+After calling the parent constructor it calls the **define()** function to the respective properties needed for a sequelize service (check Properties).
+
+#### Properties
+* **model (readOnly):** Model ([BaseModel](models#basemodel)) used to configure the respective CRUD operations of the service.
+* **idField (Private):** Function to define what is the id field of the Model.
+
+#### Functions
+* **defineService**
+
+Performs the respective configurations for a Feathers Sequelize Service (set the model, pagination, other and options).
+
+* **define (Abstract)**
+    * returns:
+    ``` javascript
+    {
+        route: 'service/route',
+        model: <BaseModel>,
+        [id]: 'idFieldName'
+    }
+    ```
