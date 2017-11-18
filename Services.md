@@ -57,10 +57,10 @@ src/
 # BaseService<a name="baseservice"></a>
 Main (abstract) class to define services. It's saved in the directory: src/core/domain/services.
 
-The services definition has 3 layers:
-* First Layer: BaseService, Root Class for Services.
-* Second Layer: Abstract classes (inheriting from BaseService) for each kind of service (**Sequelize and Custom**) that can be configured.
-* Third Layer: Service class inheriting from the Second Layer classes where an specific service is defined.
+The Service are defined in 3 layers:
+* First Layer: BaseService, Root Class for Services
+* Second Layer: Abstract Classes (inheriting from BaseService) for each kind of Service that can be configured.
+* Third Layer: Service Class Inheriting from the Second Layer Classes.
 
 ## Constructor
 * **params**
@@ -189,3 +189,20 @@ Performs the respective configurations for a Feathers Service. It searches for t
         route: 'service/route'
     }
     ```
+
+# Models
+A [model](models) is defined in a file in the directory of the service to which it is related. For a [BaseSequelizeService](#basesequelizeservice) the model must be added to the return object of the define function (check [BaseSequelizeService](#basesequelizeservice) functions). In case of a [BaseCustomService](#basecustomservice) the model (if the service has its own model) must be initialized in the constructor.
+
+When a model ([sequelize model](models#getSequelizeModel)) from another service is needed it can be obtained trough the app.getModel method (check [models app decorations](models#app-decorations)). To ensure that the Model is already defined the call of the app.getModel must be done in the **afterInit** function.
+
+# Hooks
+Feathers Hooks that can be perform(before, after and error) in the service. Check #feathers-hooks for more information.
+
+The hooks are defined in a file in the directory of the service to which they are related and implement the [IServiceHooks](#interfaces-iservicehooks) interface. The hooks must be returned in the **defineHooks** function of the service to take effect in the service.
+
+# Schemas
+Schemas are used to validate the parameters that the service take, there are two schemas that must be defined in a service, the CreateSchema that can be defined in the **defineCreateSchema** function of the service and the UpdateSchema that can be defined in the **defineUpdateSchema**. Each one implements the [ISchema](#interfaces-ischema) interface.
+
+Check the [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema) and this [Tutorial](https://code.tutsplus.com/tutorials/validating-data-with-json-schema-part-1--cms-25343) for more information.
+
+# Interfaces
