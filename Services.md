@@ -102,33 +102,38 @@ Function to perform the respective configurations for each kind of BaseService c
 Called in the **createService** function.
 
 * **define (Abstract)**
-    * returns: Object with the values of the service.
+    * returns
+    ``` javascript
+    {
+        route: 'service/route'
+    }
+    ```
     
 Function defined in the Service class (Third Layer classes) to specify the values of the service (check [BaseCustomService](#basesequelizeservice) or [BaseSequelizeService](#basecustomservice) to check the specific values that need to be returned for this function).
 
 * **defineCreateSchema**
-    * returns: [ISchema](#interfaces)
+    * returns [ISchema](#interfaces)
 
 Function to define the schema for validation in a POST request (check #feather-validate).
 
 * **defineUpdateSchema**
-    * returns: [ISchema](#interfaces)
+    * returns [ISchema](#interfaces)
 
 Function to define the schema for validation in a PUT/PATCH request (check #feather-validate).
 
 * **defineHooks**
-    * returns: [IServiceHooks](#interfaces)
+    * returns [IServiceHooks](#interfaces)
 
 Function to define the hooks of the service. If this function is not overridden, empty hooks are configured by default.
 
 * **defineFilters**
-    * returns: Function (check #feathers-filters)
+    * returns Function (check #feathers-filters)
 
 Function to define the filters of the service. If this function is not overridden, the filters are set to null.
 
 ### Private
 * **getHooks**
-    * returns: [IServiceHooks](#interfaces)
+    * returns [IServiceHooks](#interfaces)
 
 Internal function to add some predefined hooks (if they are not overridden), and returns the final hooks that are configured in the service.
 
@@ -149,14 +154,38 @@ After calling the parent constructor it calls the **define()** function to the r
 #### Functions
 * **defineService**
 
-Performs the respective configurations for a Feathers Sequelize Service (set the model, pagination, other and options).
+Performs the respective co
+nfigurations for a Feathers Sequelize Service (set the model, pagination, other and options).
 
 * **define (Abstract)**
-    * returns:
+    * returns
     ``` javascript
     {
         route: 'service/route',
         model: <BaseModel>,
         [id]: 'idFieldName'
+    }
+    ```
+
+### BaseCustomService<a name="basecustomservice"></a>
+Abstract Class used when the service can't be configured through a simple Sequelize Service.
+ 
+#### Constructor
+* **params**
+    * component: Component to which the service belongs.
+    * app: Feathers Application
+
+Calls the parent constructor.
+
+#### Functions
+* **defineService**
+
+Performs the respective configurations for a Feathers Service. It searches for the specific feathers services methods: find, get, create, update, patch, remove, and setup (check #feathers-services). **At least one of these methods must be defined in the subclass.**
+
+* **define (Abstract)**
+    * returns
+    ``` javascript
+    {
+        route: 'service/route'
     }
     ```
