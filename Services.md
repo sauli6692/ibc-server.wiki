@@ -57,10 +57,10 @@ src/
 # BaseService<a name="baseservice"></a>
 Main (abstract) class to define services. It's saved in the directory: src/core/domain/services.
 
-The Service are defined in 3 layers:
-* First Layer: BaseService, Root Class for Services
-* Second Layer: Abstract Classes (inheriting from BaseService) for each kind of Service that can be configured.
-* Third Layer: Service Class Inheriting from the Second Layer Classes.
+The services definition has 3 layers:
+* First Layer: BaseService, Root Class for Services.
+* Second Layer: Abstract classes (inheriting from BaseService) for each kind of service (**Sequelize and Custom**) that can be configured.
+* Third Layer: Service class inheriting from the Second Layer classes where an specific service is defined.
 
 ## Constructor
 * **params**
