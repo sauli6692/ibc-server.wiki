@@ -16,9 +16,9 @@ src/
 ├── services/
 |   └── adm/                                   -- Component
 |   |   └── user/                              -- Service
-|   |   |   └── user.filters.ts                -- (optional) Service filters (check #feathers-services)
-|   |   |   └── user.hooks.ts                  -- (optional) Service [Hooks](#hooks) 
-|   |   |   └── user.model.ts                  -- Service database [model](#models)
+|   |   |   └── user.filters.ts                -- (optional) Service Filters
+|   |   |   └── user.hooks.ts                  -- (optional) Service Hooks
+|   |   |   └── user.model.ts                  -- Service database Model
 |   |   |   └── user.service.ts                -- Service Definition
 |   |   └── index.ts                           -- Register all the services of the component
 └── └── index.ts                               -- Register all the components
@@ -80,9 +80,9 @@ let myService = new MyService('myComponent', app);
 * **component (readOnly):** Component to which the service belongs.
 * **route:** Route of the service within the component
 * **servicePath (readOnly):** Full service path (i.e. /component/route)
-* **hooks (readOnly):** Feathers Hooks for the service (check #feathers-hooks)
-* **filters (readOnly):** Feathers filters for the service (check #feathers-filters)
-* **schemas (readOnly):** Objects schemas (for create and update) for validation (check #feather-validate).
+* **hooks (readOnly):** Feathers Hooks for the service (check [Feathers Hooks](https://docs.feathersjs.com/api/hooks.html))
+* **filters (readOnly):** Feathers filters for the service (check [Feathers Filters](https://docs.feathersjs.com/api/events.html#event-filtering))
+* **schemas (readOnly):** Objects schemas (for create and update) for validation (check [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema)).
 
 ## Functions<a name="functions"></a>
 ### Public
@@ -112,28 +112,28 @@ Called in the **createService** function.
 Function defined in the Service class (Third Layer classes) to specify the values of the service (check [BaseCustomService](#basesequelizeservice) or [BaseSequelizeService](#basecustomservice) to check the specific values that need to be returned for this function).
 
 * **defineCreateSchema**
-    * returns [ISchema](#interfaces)
+    * returns [ISchema](#interfaces-ischema)
 
-Function to define the schema for validation in a POST request (check #feather-validate).
+Function to define the schema for validation in a POST request (check [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema)).
 
 * **defineUpdateSchema**
-    * returns [ISchema](#interfaces)
+    * returns [ISchema](#interfaces-ischema)
 
-Function to define the schema for validation in a PUT/PATCH request (check #feather-validate).
+Function to define the schema for validation in a PUT/PATCH request (check [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema)).
 
 * **defineHooks**
-    * returns [IServiceHooks](#interfaces)
+    * returns [IServiceHooks](#interfaces-iservicehooks)
 
 Function to define the hooks of the service. If this function is not overridden, empty hooks are configured by default.
 
 * **defineFilters**
-    * returns Function (check #feathers-filters)
+    * returns Function (check [Feathers Filters](https://docs.feathersjs.com/api/events.html#event-filtering))
 
 Function to define the filters of the service. If this function is not overridden, the filters are set to null.
 
 ### Private
 * **getHooks**
-    * returns [IServiceHooks](#interfaces)
+    * returns [IServiceHooks](#interfaces-iservicehooks)
 
 Internal function to add some predefined hooks (if they are not overridden), and returns the final hooks that are configured in the service.
 
@@ -180,7 +180,7 @@ Calls the parent constructor.
 #### Functions
 * **defineService**
 
-Performs the respective configurations for a Feathers Service. It searches for the specific feathers services methods: find, get, create, update, patch, remove, and setup (check #feathers-services). **At least one of these methods must be defined in the subclass.**
+Performs the respective configurations for a Feathers Service. It searches for the specific feathers services methods: find, get, create, update, patch, remove, and setup (check [Feathers Service](https://docs.feathersjs.com/api/services.html)). **At least one of these methods must be defined in the subclass.**
 
 * **define (Abstract)**
     * returns
@@ -196,7 +196,7 @@ A [model](models) is defined in a file in the directory of the service to which 
 When a model ([sequelize model](models#getSequelizeModel)) from another service is needed it can be obtained trough the app.getModel method (check [models app decorations](models#app-decorations)). To ensure that the Model is already defined the call of the app.getModel must be done in the **afterInit** function.
 
 # Hooks
-Feathers Hooks that can be perform(before, after and error) in the service. Check #feathers-hooks for more information.
+Feathers Hooks that can be perform(before, after and error) in the service. Check [Feathers Hooks](https://docs.feathersjs.com/api/hooks.html) for more information.
 
 The hooks are defined in a file in the directory of the service to which they are related and implement the [IServiceHooks](#interfaces-iservicehooks) interface. The hooks must be returned in the **defineHooks** function of the service to take effect in the service.
 
@@ -209,7 +209,7 @@ Check the [Feathers validateSchema Documentation](https://docs.feathersjs.com/ap
 Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 
 ## Current interfaces
-### IService
+### IService<a name="interfaces-iservice"></a>
 ``` javascript
 {
     find?: (param: any) => Promise<any>;
@@ -221,7 +221,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
     setup?: (app: any, path: string) => Promise<any>;
 }
 ```
-### IServiceHooks
+### IServiceHooks<a name="interfaces-iservicehooks"></a>
 ``` javascript
 {
 	before?: IHook;
@@ -230,7 +230,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 }
 ```
 
-### IHook
+### IHook<a name="interfaces-ihook"></a>
 ``` javascript
 {
     all?: Array<any>;
@@ -243,7 +243,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 }
 ```
 
-### ISchema
+### ISchema<a name="interfaces-ischema"></a>
 ``` javascript
 {
     id?: string;
@@ -261,7 +261,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 }
 ```
 
-# App Decorations for Services <a name="app-decorations"></a>
+# App Decorations for Services<a name="app-decorations"></a>
 App decorations for services are defined in the file */src/core/utils/globals/services.ts*. Each function defined in this file is added to the feathers application (app) for global use.
 
 ## Current
@@ -269,4 +269,4 @@ App decorations for services are defined in the file */src/core/utils/globals/se
 * params
     * component - Component name to which the service belongs.
     * service - Service name to retrieve.
-* returns Feathers Service
+* returns [Feathers Service](https://docs.feathersjs.com/api/services.html)
