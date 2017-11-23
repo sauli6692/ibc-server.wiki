@@ -273,4 +273,24 @@ App decorations for services are defined in the file */src/core/utils/globals/se
 * returns [Feathers Service](https://docs.feathersjs.com/api/services.html)
 
 # Querying
+For [BaseSequelizeService](#basesequelizeservice) services the queries can be added in the before hook.
+Example
+```javascript
+.
+.
+.
+// Inside Before Hook Function
+hook.params.sequelize = {
+    attributes: [['person_id', 'id']],
+    include: [{
+        model: hook.app.getModel('Person'),
+        as: 'information',
+        attributes: { exclude: ['id'] }
+    }],
+    raw: false
+};
+.
+.
+```
+
 Check [Feathers Sequelize Querying](https://docs.feathersjs.com/api/databases/sequelize.html#querying)
