@@ -26,4 +26,4 @@ Also it configures the models Associations after the models are initialized and 
 Check [Feathers Sequelize](https://github.com/feathersjs-ecosystem/feathers-sequelize) for more information.
 
 # Services
-First initializes the services ([BaseService](services) classes) by component and after that it calls the **afterInit** function of each service and than creates the Feathers service in the application (runs [createService()](services#methods) function) 
+First initializes the services ([BaseService](services#baseservice) classes) by component and after that it calls the **afterInit** function of each service and than creates the Feathers service in the application (runs [createService()](services#methods) function) 
