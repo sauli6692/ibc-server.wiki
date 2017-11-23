@@ -270,3 +270,6 @@ App decorations for services are defined in the file */src/core/utils/globals/se
     * component - Component name to which the service belongs.
     * service - Service name to retrieve.
 * returns [Feathers Service](https://docs.feathersjs.com/api/services.html)
+
+# Querying
+Check [Feathers Sequelize Querying](https://docs.feathersjs.com/api/databases/sequelize.html#querying)
