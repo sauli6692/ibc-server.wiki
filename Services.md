@@ -7,6 +7,7 @@
 * [Schema](#schema)
 * [Interfaces](#interfaces)
 * [App Decorations for Services](#app-decorations)
+* [Querying](#querying)
 
 # Structure
 Example Structure (users service) of services directory.
