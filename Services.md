@@ -68,7 +68,7 @@ The Service are defined in 3 layers:
     * component: Component to which the service belongs.
     * app: Feathers Application
 
-Five (including some abstracts) functions are called here to define the  schemas, hooks and filters (check [Functions](#functions))
+Five (including some abstracts) methods are called here to define the  schemas, hooks and filters (check [Methods](#methods))
 
 Example:
 
@@ -85,7 +85,7 @@ let myService = new MyService('myComponent', app);
 * **filters (readOnly):** Feathers filters for the service (check [Feathers Filters](https://docs.feathersjs.com/api/events.html#event-filtering))
 * **schemas (readOnly):** Objects schemas (for create and update) for validation (check [Feathers validateSchema Documentation](https://docs.feathersjs.com/api/hooks-common.html#validateschema)).
 
-## Functions<a name="functions"></a>
+## Methods<a name="methods"></a>
 ### Public
 * **createService**
 
@@ -152,7 +152,7 @@ After calling the parent constructor it calls the **define()** function to the r
 * **model (readOnly):** Model ([BaseModel](models#basemodel)) used to configure the respective CRUD operations of the service.
 * **idField (Private):** Function to define what is the id field of the Model.
 
-#### Functions
+#### Methods
 * **defineService**
 
 Performs the respective co
@@ -178,7 +178,7 @@ Abstract Class used when the service can't be configured through a simple Sequel
 
 Calls the parent constructor.
 
-#### Functions
+#### Methods
 * **defineService**
 
 Performs the respective configurations for a Feathers Service. It searches for the specific feathers services methods: find, get, create, update, patch, remove, and setup (check [Feathers Service](https://docs.feathersjs.com/api/services.html)). **At least one of these methods must be defined in the subclass.**
@@ -265,7 +265,7 @@ Service Interfaces are defined in the file */src/core/domain/IService.ts*.
 # App Decorations for Services<a name="app-decorations"></a>
 App decorations for services are defined in the file */src/core/utils/globals/services.ts*. Each function defined in this file is added to the feathers application (app) for global use.
 
-## Current Functions
+## Current Methods
 ### getService
 * params
     * component - Component name to which the service belongs.
