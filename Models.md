@@ -99,7 +99,7 @@ Example of an object returned ([IAssociation](#interfaces-iassociation)) by **se
     }],
     oneToMany: [{
         model: 'PersonDiscipleship',
-		as: 'discipleshipsReceived',
+	as: 'discipleshipsReceived',
         source: true,
         foreignKey: 'discipleId'
 	}],
@@ -151,8 +151,8 @@ Example of an object returned ([IAssociation](#interfaces-iassociation)) by **se
 ### IAssociation<a name="interfaces-iassociation"></a>
 ``` javascript
 {
-	oneToOne?: Array<IAssociationOption>;
-	oneToMany?: Array<IAssociationOption>;
+    oneToOne?: Array<IAssociationOption>;
+    oneToMany?: Array<IAssociationOption>;
     manyToMany?: Array<IAssociationOption>;
 }
 ```
@@ -160,7 +160,7 @@ Example of an object returned ([IAssociation](#interfaces-iassociation)) by **se
 ### IAssociationOption<a name="interfaces-iassociationoption"></a>
 ``` javascript
 {
-	model: string;
+    model: string;
     as: string;
     foreignKey?: string;
     sourceKey?: string;
